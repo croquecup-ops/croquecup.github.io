@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Croque Cup</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2d7a3e;
+      --secondary: #f4c542;
+      --accent: #e67e22;
+      --light: #fff7e6;
+      --dark: #333;
+      --text: #444;
+    }
+   
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+   
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: #f9f9f9;
+    }
+   
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+   
+    /* Header */
+    header {
+      background: var(--primary);
+      padding: 1rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+   
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+   
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+   
+    .logo img {
+      height: 60px;
+      margin-right: 10px;
+    }
+   
+    .logo-text {
+      color: white;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+   
+    nav {
+      display: flex;
+      align-items: center;
+    }
+   
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+   
+    nav a:hover {
+      color: var(--secondary);
+    }
+   
+    nav a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: var(--secondary);
+      bottom: -5px;
+      left: 0;
+      transition: width 0.3s;
+    }
+   
+    nav a:hover:after {
+      width: 100%;
+    }
+
+    /* Language Switcher */
+    .language-switcher {
+      display: flex;
+      gap: 10px;
+      margin-left: 20px;
+    }
+
+    .lang-btn {
+      background: none;
+      border: 2px solid var(--secondary);
+      border-radius: 5px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+      color: white;
+    }
+
+    .lang-btn:hover {
+      background: var(--secondary);
+      color: var(--dark);
+    }
+
+    .lang-btn.active {
+      background: var(--secondary);
+      color: var(--dark);
+    }
+   
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 6rem 2rem;
+      margin-bottom: 3rem;
+    }
+   
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+   
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+   
+    .btn {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--dark);
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+   
+    .btn:hover {
+      background: #e6b635;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+   
+    /* Sections */
+    section {
+      padding: 4rem 0;
+    }
+   
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--primary);
+      font-size: 2.5rem;
+      position: relative;
+    }
+   
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--secondary);
+      margin: 15px auto;
+      border-radius: 2px;
+    }
+   
+    /* Product Section */
+    .product {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom: 3rem;
+    }
+   
+    .product-content {
+      padding: 2rem;
+    }
+   
+    .product-image {
+      height: 300px;
+      background: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+   
+    /* Producto Principal */
+    .main-product {
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      background: white;
+      height: auto;
+      margin-bottom: 3rem;
+    }
+   
+    .main-product-image {
+      flex: 1;
+      position: relative;
+      min-height: 300px;
+    }
+   
+    .main-product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+   
+    .main-product-content {
+      padding: 1.5rem;
+    }
+   
+    .main-product-content p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin: 0;
+      color: #333;
+    }
+   
+    /* Catálogo de productos */
+    .productos-container {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+   
+    .lista-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+   
+    .producto-item {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+   
+    .producto-item:hover {
+      transform: translateY(-5px);
+    }
+   
+    .imagen-producto {
+      width: 100%;
+      height: 200px;
+      background-color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+    }
+   
+    .info-producto {
+      padding: 15px;
+    }
+   
+    .descripcion {
+      font-size: 16px;
+      line-height: 1.4;
+      color: #333;
+    }
+   
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+   
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+   
+    .card:hover {
+      transform: translateY(-10px);
+    }
+   
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+   
+    .card ul {
+      padding-left: 1.5rem;
+    }
+   
+    .card li {
+      margin-bottom: 0.5rem;
+    }
+   
+    /* Team Section */
+    .team {
+      background: var(--light);
+    }
+   
+    .team-member {
+      text-align: center;
+    }
+   
+    .member-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      overflow: hidden;
+      border: 4px solid var(--primary);
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+   
+    .member-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+   
+    .team-member h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+   
+    .team-member p {
+      color: var(--dark);
+      font-style: italic;
+    }
+   
+    /* Contact Form */
+    form {
+      display: grid;
+      gap: 1.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+   
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+   
+    .form-group label {
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+   
+    input, textarea {
+      padding: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+   
+    textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+   
+    /* Contact Info */
+    .contact-info {
+      text-align: center;
+      margin-top: 2rem;
+    }
+   
+    .contact-info p {
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+   
+    .contact-info i {
+      margin-right: 10px;
+      color: var(--primary);
+    }
+
+    /* Mensajes de estado del formulario */
+    .form-message {
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      text-align: center;
+      display: none;
+    }
+    
+    .form-message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .form-message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+   
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 3rem 0;
+      margin-top: 3rem;
+    }
+   
+    .social-links {
+      margin: 1.5rem 0;
+    }
+   
+    .social-links a {
+      color: var(--secondary);
+      font-size: 1.5rem;
+      margin: 0 10px;
+      transition: color 0.3s;
+    }
+   
+    .social-links a:hover {
+      color: white;
+    }
+   
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+      }
+     
+      nav {
+        margin-top: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+     
+      nav a {
+        margin: 0 10px;
+      }
+
+      .language-switcher {
+        margin: 10px 0 0 0;
+      }
+     
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+     
+      .hero p {
+        font-size: 1.2rem;
+      }
+     
+      .section-title {
+        font-size: 2rem;
+      }
+     
+      .main-product {
+        flex-direction: column;
+      }
+     
+      .lista-productos {
+        grid-template-columns: 1fr;
+      }
+    }
+   
+    @media (min-width: 768px) {
+      .main-product {
+        flex-direction: row;
+        height: 400px;
+      }
+     
+      .main-product-image {
+        flex: 0 0 60%;
+      }
+     
+      .main-product-content {
+        flex: 0 0 40%;
+        display: flex;
+        align-items: center;
+        padding: 2rem;
+      }
+    }
+  </style>
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <div class="logo">
+        <img src="C:\Users\Donaciones\Downloads\captura logo.jpg" alt="Croque Cup Logo">
+        <div class="logo-text">Croque Cup</div>
+      </div>
+      <nav>
+        <a href="#inicio" data-lang="home">Inicio</a>
+        <a href="#producto" data-lang="product">Producto</a>
+        <a href="#nosotros" data-lang="about">Nosotros</a>
+        <a href="#equipo" data-lang="team">Equipo</a>
+        <a href="#contacto" data-lang="contact">Contacto</a>
+        
+        <!-- Selector de idioma -->
+        <div class="language-switcher">
+          <button class="lang-btn active" data-lang="es">🇦🇷 ES</button>
+          <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+          <button class="lang-btn" data-lang="zh">🇨🇳 中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <h1 data-lang="hero-title">Croque Cup</h1>
+      <p data-lang="hero-subtitle">La taza que no se tira, se disfruta</p>
+      <a href="#contacto" class="btn" data-lang="hero-button">Hacé tu pedido</a>
+    </div>
+  </section>
+
+  <!-- Producto Principal -->
+  <section id="producto" class="container">
+    <h2 class="section-title" data-lang="product-title">Nuestro Producto</h2>
+    <div class="main-product">  
+      <div class="main-product-image">
+        <img src="https://th.bing.com/th/id/OIP.xoXL0waIa3cHxysqbjskmgHaFD?w=302&h=206&c=8&rs=1&qlt=70&o=7&cb=thws5&pid=3.1&rm=3" alt="Croque Cup - Vaso comestible">
+      </div>
+      <div class="main-product-content">
+        <p data-lang="product-description">Croque Cup es el primer vaso comestible del mercado, diseñado para revolucionar la forma en que disfrutamos de las bebidas. Nuestro producto combina la funcionalidad de un vaso tradicional con el delicioso sabor de una galletita, creando una experiencia única y sostenible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Misión y Visión -->
+  <section id="nosotros" class="container">
+    <h2 class="section-title" data-lang="philosophy-title">Nuestra filosofía</h2>
+    <div class="grid">
+      <div class="card">
+        <h3><i class="fas fa-bullseye"></i> <span data-lang="mission">Misión</span></h3>
+        <p data-lang="mission-text">Ofrecer vasos comestibles innovadores, deliciosos y sostenibles que reemplacen envases plásticos, brindando a nuestros clientes una experiencia única que combina sabor, practicidad y cuidado del medio ambiente.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-eye"></i> <span data-lang="vision">Visión</span></h3>
+        <p data-lang="vision-text">Ser la marca líder en soluciones de consumo ecológicas y comestibles en América Latina, reconocida por nuestra creatividad, calidad y compromiso ambiental.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-star"></i> <span data-lang="values">Valores</span></h3>
+        <ul>
+          <li data-lang="value1">Sostenibilidad</li>
+          <li data-lang="value2">Innovación</li>
+          <li data-lang="value3">Calidad</li>
+          <li data-lang="value4">Experiencia</li>
+          <li data-lang="value5">Compromiso social</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipo -->
+  <section id="equipo" class="team">
+    <div class="container">
+      <h2 class="section-title" data-lang="team-title">Conocé a nuestro equipo</h2>
+      <div class="grid">
+        <div class="card team-member">
+          <div class="member-photo">
+            <img src="https://th.bing.com/th/id/R.572750fd271e5fc3934680d7cc2e1417?rik=CDwPkuroS2JNMQ&riu=http%3a%2f%2f3.bp.blogspot.com%2f-TmfhUQkgrzs%2fTVmWwC4cd3I%2fAAAAAAAAABY%2f-28Zi889au4%2fs1600%2fgatitos.jpg" alt="Andrés Cuellar">
+          </div>
+          <h3>Andrés Cuellar</h3>
+          <p data-lang="ceo">CEO / Presidente</p>
+        </div>
+        <div class="card team-member">
+          <div class="member-photo">
+            <img src="https://th.bing.com/th/id/R.572750fd271e5fc3934680d7cc2e1417?rik=CDwPkuroS2JNMQ&riu=http%3a%2f%2f3.bp.blogspot.com%2f-TmfhUQkgrzs%2fTVmWwC4cd3I%2fAAAAAAAAABY%2f-28Zi889au4%2fs1600%2fgatitos.jpg" alt="Juan Guimpel">
+          </div>
+          <h3>Juan Guimpel</h3>
+          <p data-lang="marketing">Gerente de Marketing y Ventas</p>
+        </div>
+        <div class="card team-member">
+          <div class="member-photo">
+            <img src="https://th.bing.com/th/id/R.572750fd271e5fc3934680d7cc2e1417?rik=CDwPkuroS2JNMQ&riu=http%3a%2f%2f3.bp.blogspot.com%2f-TmfhUQkgrzs%2fTVmWwC4cd3I%2fAAAAAAAAABY%2f-28Zi889au4%2fs1600%2fgatitos.jpg" alt="Octavio Costanzo">
+          </div>
+          <h3>Octavio Costanzo</h3>
+          <p data-lang="production">Gerente de Producción</p>
+        </div>
+        <div class="card team-member">
+          <div class="member-photo">
+            <img src="https://th.bing.com/th/id/OIP._SddXr2je_z3V7z5BmimwgHaEK?w=271&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Alexandro Choque">
+          </div>
+          <h3>Alexandro Choque</h3>
+          <p data-lang="finance">Gerente de Administración y Finanzas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="container">
+    <h2 class="section-title" data-lang="contact-title">Contacto</h2>
+    
+    <!-- Formulario Original -->
+    <form id="contact-form">
+      <div class="form-group">
+        <label for="name" data-lang="name-label">Tu nombre</label>
+        <input type="text" id="name" name="from_name" required data-lang="name-placeholder" placeholder="Tu nombre">
+      </div>
+      <div class="form-group">
+        <label for="email" data-lang="email-label">Tu correo</label>
+        <input type="email" id="email" name="from_email" required data-lang="email-placeholder" placeholder="Tu correo electrónico">
+      </div>
+      <div class="form-group">
+        <label for="message" data-lang="message-label">Tu mensaje</label>
+        <textarea id="message" name="message" required data-lang="message-placeholder" placeholder="Escribe tu mensaje aquí"></textarea>
+      </div>
+      <button type="submit" class="btn" data-lang="submit-button">Enviar mensaje</button>
+      
+      <!-- Mensaje de estado -->
+      <div class="form-message" id="form-message"></div>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="social-links">
+        <a href="https://www.instagram.com/cruque_cup?igsh=ZmFvZXJtd3Rpb29t" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5491161306060" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://maps.google.com/?q=Fitz+Roy+1432,CABA" target="_blank"><i class="fas fa-map-marker-alt"></i></a>
+      </div>
+      <p>&copy; 2025 Croque Cup. <span data-lang="rights">Todos los derechos reservados.</span></p>
+      <p data-lang="registered">registrada en CABA.</p>
+    </div>
+  </footer>
+
+  <script type="text/javascript">
+    // Inicializar EmailJS con tu Public Key
+    (function() {
+      emailjs.init("2NcisOsghXvDBdUan");
+    })();
+
+    // Manejar el envío del formulario
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const form = e.target;
+      const messageDiv = document.getElementById('form-message');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      
+      // Mensaje de carga
+      messageDiv.textContent = currentLanguage === 'es' ? 'Enviando mensaje...' : 
+                              currentLanguage === 'en' ? 'Sending message...' : '发送消息中...';
+      messageDiv.className = 'form-message';
+      messageDiv.style.display = 'block';
+      submitBtn.disabled = true;
+      submitBtn.textContent = currentLanguage === 'es' ? 'Enviando...' : 
+                             currentLanguage === 'en' ? 'Sending...' : '发送中...';
+      
+      // Enviar email con EmailJS
+      emailjs.sendForm('service_k6p9agm', 'template_kj371g8', form)
+        .then(function(response) {
+          console.log('SUCCESS!', response.status, response.text);
+          messageDiv.textContent = currentLanguage === 'es' ? '¡Mensaje enviado con éxito! Te contactaremos pronto.' : 
+                                  currentLanguage === 'en' ? 'Message sent successfully! We will contact you soon.' : '消息发送成功！我们会尽快联系您。';
+          messageDiv.className = 'form-message success';
+          form.reset();
+        }, function(error) {
+          console.log('FAILED...', error);
+          messageDiv.textContent = currentLanguage === 'es' ? 'Error al enviar el mensaje. Por favor, intenta nuevamente.' : 
+                                  currentLanguage === 'en' ? 'Error sending message. Please try again.' : '发送消息时出错。请再试一次。';
+          messageDiv.className = 'form-message error';
+        })
+        .finally(function() {
+          submitBtn.disabled = false;
+          submitBtn.textContent = currentLanguage === 'es' ? 'Enviar mensaje' : 
+                                 currentLanguage === 'en' ? 'Send message' : '发送消息';
+        });
+    });
+
+    // Sistema de multi-idioma
+    const translations = {
+      es: {
+        // Navegación
+        "home": "Inicio",
+        "product": "Producto",
+        "about": "Nosotros",
+        "team": "Equipo",
+        "contact": "Contacto",
+        
+        // Hero
+        "hero-title": "Croque Cup",
+        "hero-subtitle": "La taza que no se tira, se disfruta",
+        "hero-button": "Hacé tu pedido",
+        
+        // Producto
+        "product-title": "Nuestro Producto",
+        "product-description": "Croque Cup es el primer vaso comestible del mercado, diseñado para revolucionar la forma en que disfrutamos de las bebidas. Nuestro producto combina la funcionalidad de un vaso tradicional con el delicioso sabor de una galletita, creando una experiencia única y sostenible.",
+        
+        // Filosofía
+        "philosophy-title": "Nuestra filosofía",
+        "mission": "Misión",
+        "mission-text": "Ofrecer vasos comestibles innovadores, deliciosos y sostenibles que reemplacen envases plásticos, brindando a nuestros clientes una experiencia única que combina sabor, practicidad y cuidado del medio ambiente.",
+        "vision": "Visión",
+        "vision-text": "Ser la marca líder en soluciones de consumo ecológicas y comestibles en América Latina, reconocida por nuestra creatividad, calidad y compromiso ambiental.",
+        "values": "Valores",
+        "value1": "Sostenibilidad",
+        "value2": "Innovación",
+        "value3": "Calidad",
+        "value4": "Experiencia",
+        "value5": "Compromiso social",
+        
+        // Equipo
+        "team-title": "Conocé a nuestro equipo",
+        "ceo": "CEO / Presidente",
+        "marketing": "Gerente de Marketing y Ventas",
+        "production": "Gerente de Producción",
+        "finance": "Gerente de Administración y Finanzas",
+        
+        // Contacto
+        "contact-title": "Contacto",
+        "name-label": "Tu nombre",
+        "name-placeholder": "Tu nombre",
+        "email-label": "Tu correo",
+        "email-placeholder": "Tu correo electrónico",
+        "message-label": "Tu mensaje",
+        "message-placeholder": "Escribe tu mensaje aquí",
+        "submit-button": "Enviar mensaje",
+        
+        // Footer
+        "rights": "Todos los derechos reservados.",
+        "registered": "registrada en CABA."
+      },
+      
+      en: {
+        // Navigation
+        "home": "Home",
+        "product": "Product",
+        "about": "About Us",
+        "team": "Team",
+        "contact": "Contact",
+        
+        // Hero
+        "hero-title": "Croque Cup",
+        "hero-subtitle": "The cup you don't throw away, you enjoy",
+        "hero-button": "Place Your Order",
+        
+        // Product
+        "product-title": "Our Product",
+        "product-description": "Croque Cup is the first edible cup on the market, designed to revolutionize the way we enjoy beverages. Our product combines the functionality of a traditional cup with the delicious taste of a cookie, creating a unique and sustainable experience.",
+        
+        // Philosophy
+        "philosophy-title": "Our Philosophy",
+        "mission": "Mission",
+        "mission-text": "To offer innovative, delicious, and sustainable edible cups that replace plastic containers, providing our customers with a unique experience that combines flavor, practicality, and environmental care.",
+        "vision": "Vision",
+        "vision-text": "To be the leading brand in ecological and edible consumption solutions in Latin America, recognized for our creativity, quality, and environmental commitment.",
+        "values": "Values",
+        "value1": "Sustainability",
+        "value2": "Innovation",
+        "value3": "Quality",
+        "value4": "Experience",
+        "value5": "Social Commitment",
+        
+        // Team
+        "team-title": "Meet Our Team",
+        "ceo": "CEO / President",
+        "marketing": "Marketing and Sales Manager",
+        "production": "Production Manager",
+        "finance": "Administration and Finance Manager",
+        
+        // Contact
+        "contact-title": "Contact",
+        "name-label": "Your Name",
+        "name-placeholder": "Your name",
+        "email-label": "Your Email",
+        "email-placeholder": "Your email address",
+        "message-label": "Your Message",
+        "message-placeholder": "Write your message here",
+        "submit-button": "Send Message",
+        
+        // Footer
+        "rights": "All rights reserved.",
+        "registered": "registered in CABA."
+      },
+      
+      zh: {
+        // 导航
+        "home": "首页",
+        "product": "产品",
+        "about": "关于我们",
+        "team": "团队",
+        "contact": "联系我们",
+        
+        // 主横幅
+        "hero-title": "Croque Cup",
+        "hero-subtitle": "不丢弃的杯子，享受的美味",
+        "hero-button": "立即订购",
+        
+        // 产品
+        "product-title": "我们的产品",
+        "product-description": "Croque Cup是市场上第一款可食用杯子，旨在彻底改变我们享用饮品的方式。我们的产品将传统杯子的功能性与饼干的美味结合在一起，创造出独特而可持续的体验。",
+        
+        // 理念
+        "philosophy-title": "我们的理念",
+        "mission": "使命",
+        "mission-text": "提供创新、美味且可持续的可食用杯子，替代塑料容器，为顾客提供结合风味、实用性和环保关怀的独特体验。",
+        "vision": "愿景",
+        "vision-text": "成为拉丁美洲生态和可食用消费解决方案的领先品牌，以我们的创造力、质量和环境承诺而闻名。",
+        "values": "价值观",
+        "value1": "可持续性",
+        "value2": "创新",
+        "value3": "质量",
+        "value4": "体验",
+        "value5": "社会责任",
+        
+        // 团队
+        "team-title": "认识我们的团队",
+        "ceo": "首席执行官/总裁",
+        "marketing": "市场与销售经理",
+        "production": "生产经理",
+        "finance": "行政与财务经理",
+        
+        // 联系
+        "contact-title": "联系我们",
+        "name-label": "您的姓名",
+        "name-placeholder": "您的姓名",
+        "email-label": "您的邮箱",
+        "email-placeholder": "您的邮箱地址",
+        "message-label": "您的留言",
+        "message-placeholder": "在此输入您的留言",
+        "submit-button": "发送消息",
+        
+        // 页脚
+        "rights": "保留所有权利。",
+        "registered": "注册于CABA。"
+      }
+    };
+
+    let currentLanguage = 'es';
+
+    function changeLanguage(lang) {
+      currentLanguage = lang;
+      
+      // Actualizar botones de idioma
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.getAttribute('data-lang') === lang) {
+          btn.classList.add('active');
+        }
+      });
+      
+      // Actualizar todos los elementos con data-lang
+      document.querySelectorAll('[data-lang]').forEach(element => {
+        const key = element.getAttribute('data-lang');
+        if (translations[lang] && translations[lang][key]) {
+          if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+            element.setAttribute('placeholder', translations[lang][key]);
+          } else {
+            element.textContent = translations[lang][key];
+          }
+        }
+      });
+    }
+
+    // Event listeners para los botones de idioma
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const lang = this.getAttribute('data-lang');
+        changeLanguage(lang);
+      });
+    });
+  </script>
+</body>
+</html>
